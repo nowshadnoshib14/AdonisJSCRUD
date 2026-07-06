@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head><title>Employee List</title></head>
+
+  <body>
+    <h1>Employee List</h1>
+
+    <a href="/employees/create">Add New Employee</a>
+
+    <br />
+    <br />
+
+  
+   <form action="/employees" method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by Name or Designation"
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+    <br />
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Joining Date</th>
+        <th>Designation</th>
+        <th>Salary</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Action</th>
+      </tr>
+      @each(employee in employees)
+        <tr>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.joiningDate }}</td>
+          <td>{{ employee.designation }}</td>
+          <td>{{ employee.salary }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.address }}</td>
+          <td>
+            <a href="/employees/{{ employee.id }}/edit">Edit</a>
+
+            <form
+              action="/employees/{{ employee.id }}/delete"
+              method="POST"
+              style="display:inline;"
+            >
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      @end
+    </table>
+  </body>
+</html>

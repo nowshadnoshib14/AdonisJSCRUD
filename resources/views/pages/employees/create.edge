@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head><title>Create Employee</title></head>
+
+  <body>
+    <h1>Create Employee</h1>
+
+    <form action="/employees" method="POST">
+      <div>
+        <label>Name</label>
+        <br />
+        <input type="text" name="name" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Joining Date</label>
+        <br />
+        <input type="date" name="joining_date" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Designation</label>
+        <br />
+        <input type="text" name="designation" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Salary</label>
+        <br />
+        <input type="number" name="salary" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Email</label>
+        <br />
+        <input type="email" name="email" />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Address</label>
+        <br />
+        <textarea name="address" rows="4" cols="40"></textarea>
+      </div>
+
+      <br />
+
+      <button type="submit">Save Employee</button>
+    </form>
+  </body>
+</html>

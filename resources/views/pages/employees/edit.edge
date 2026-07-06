@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head><title>Edit Employee</title></head>
+
+  <body>
+    <h1>Edit Employee</h1>
+
+    <form action="/employees/{{ employee.id }}" method="POST">
+      <div>
+        <label>Name</label>
+        <br />
+        <input type="text" name="name" value="{{ employee.name }}" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Joining Date</label>
+        <br />
+        <input
+          type="date"
+          name="joining_date"
+          value="{{ employee.joiningDate?.toISODate() }}"
+          required
+        />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Designation</label>
+        <br />
+        <input type="text" name="designation" value="{{ employee.designation }}" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Salary</label>
+        <br />
+        <input type="number" name="salary" value="{{ employee.salary }}" required />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Email</label>
+        <br />
+        <input type="email" name="email" value="{{ employee.email }}" />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Address</label>
+        <br />
+        <textarea name="address">{{ employee.address }}</textarea>
+      </div>
+
+      <br />
+
+      <button type="submit">Update Employee</button>
+    </form>
+  </body>
+</html>
