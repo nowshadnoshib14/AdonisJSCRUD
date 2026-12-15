@@ -50,13 +50,18 @@ class AzMailLAB {
         send("DATA\r\n");
         System.out.println("SERVER: " + br.readLine());
 
-        send("FROM: nowshadnoshib1802@gmail.com\r\n");
-        send("TO: mdkamalhossain6978@gmail.com\r\n"); 
-        send("THIS IS A TEST EMAIL. THANK YOU\r\n");
-        send("Subject: Test Mail " + LocalDateTime.now() + "\r\n");
-        send("Name: Md Nowshad Hasan Noshib\r\n");
-        send("ID: 2310576114\r\n");
-        send("MAC ADDRESS: f4:d1:08:77:72:02\r\n");
+       send("FROM: nowshadnoshib1802@gmail.com\r\n");
+send("TO: mdkamalhossain6978@gmail.com\r\n");
+send("Subject: Test Mail " + LocalDateTime.now() + "\r\n");
+
+// Blank line separates header and body
+send("\r\n");
+
+// Email Body
+send("THIS IS A TEST EMAIL. THANK YOU\r\n");
+send("Name: Md Nowshad Hasan Noshib\r\n");
+send("ID: 2310576114\r\n");
+send("MAC ADDRESS: f4:d1:08:77:72:02\r\n");
         send(".\r\n");
         System.out.println("SERVER: " + br.readLine());
 
