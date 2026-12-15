@@ -1,0 +1,211 @@
+import java.io.*;
+import java.time.LocalDateTime;
+import javax.net.ssl.*;
+import java.util.*;
+
+class AzMailLAB {
+
+    private static DataOutputStream dos;
+    public static BufferedReader br;
+
+    public static void main(String argv[]) throws Exception {
+
+        String user = "nowshadnoshib1802@gmail.com"; 
+        String pass = "piqbfcfjpkagwsbu";
+
+        String username = new String(Base64.getEncoder().encode(user.getBytes()));
+        String password = new String(Base64.getEncoder().encode(pass.getBytes()));
+
+        SSLSocket s = (SSLSocket) SSLSocketFactory.getDefault()
+                .createSocket("smtp.gmail.com", 465);
+
+        dos = new DataOutputStream(s.getOutputStream());
+        br = new BufferedReader(new InputStreamReader(s.getInputStream()));
+
+        send("EHLO smtp.gmail.com\r\n");
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+        System.out.println("SERVER: " + br.readLine());
+
+        send("AUTH LOGIN\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send(username + "\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send(password + "\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send("MAIL FROM:<nowshadnoshib1802@gmail.com>\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send("RCPT TO:<mdkamalhossain6978@gmail.com>\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send("DATA\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send("FROM: nowshadnoshib1802@gmail.com\r\n");
+        send("TO: mdkamalhossain6978@gmail.com\r\n"); 
+        send("THIS IS A TEST EMAIL. THANK YOU\r\n");
+        send("Subject: Test Mail " + LocalDateTime.now() + "\r\n");
+        send("Name: Md Nowshad Hasan Noshib\r\n");
+        send("ID: 2310576114\r\n");
+        send("MAC ADDRESS: f4:d1:08:77:72:02\r\n");
+        send(".\r\n");
+        System.out.println("SERVER: " + br.readLine());
+
+        send("QUIT\r\n");
+        System.out.println("SERVER: " + br.readLine());
+    }
+
+    private static void send(String s) throws Exception {
+        dos.writeBytes(s);
+        Thread.sleep(1000);
+        System.out.println("CLIENT: " + s);
+    }
+}
+
+
+
+
+ 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.InetAddress;
+import java.time.LocalDate;
+
+public class Server {
+
+    public static void main(String[] args) throws Exception {
+
+        ServerSocket ss = new ServerSocket(7777);
+
+        System.out.println("Server started...");
+        System.out.println("Server IP: " +
+                InetAddress.getLocalHost().getHostAddress());
+        System.out.println("Waiting for client...");
+
+        Socket s1 = ss.accept();
+        System.out.println("Client connected!");
+
+        DataInputStream ds1 =
+                new DataInputStream(s1.getInputStream());
+
+        DataOutputStream ds2 =
+                new DataOutputStream(s1.getOutputStream());
+
+        while (true) {
+
+            String msg = ds1.readUTF();
+
+            System.out.println("Client: " + msg);
+
+            if (msg.equalsIgnoreCase("Hello")) {
+
+                ds2.writeUTF("Hi");
+                ds2.flush();
+
+            }
+
+            else if (msg.equalsIgnoreCase("date")) {
+
+                String currentDate = LocalDate.now().toString();
+
+                ds2.writeUTF(currentDate);
+                ds2.flush();
+
+            }
+
+            else if (msg.equalsIgnoreCase("ip")) {
+
+                String serverIP =
+                        InetAddress.getLocalHost().getHostAddress();
+
+                ds2.writeUTF(serverIP);
+                ds2.flush();
+
+            }
+
+            else if (msg.equalsIgnoreCase("exit")) {
+
+                ds2.writeUTF("Connection closed.");
+                ds2.flush();
+
+                break;
+            }
+
+            else {
+
+                ds2.writeUTF(
+                    "Unknown command. Type Hello, date, ip, or exit."
+                );
+                ds2.flush();
+            }
+        }
+
+        s1.close();
+        ss.close();
+
+        System.out.println("Server stopped.");
+    }
+}
+
+
+
+
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.net.Socket;
+import java.util.Scanner;
+
+public class Client {
+
+    public static void main(String[] args) throws Exception {
+
+        Socket s2 = new Socket("localhost", 7777);
+
+        DataOutputStream ds2 =
+                new DataOutputStream(s2.getOutputStream());
+
+        DataInputStream ds1 =
+                new DataInputStream(s2.getInputStream());
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Connected to server.");
+        System.out.println("Type Hello, date,ip or exit.");
+
+        while (true) {
+
+            System.out.print("Client: ");
+            String msg = sc.nextLine();
+
+            ds2.writeUTF(msg);
+            ds2.flush();
+
+            String response = ds1.readUTF();
+
+            System.out.println("Server: " + response);
+
+            if (msg.equalsIgnoreCase("exit")) {
+                break;
+            }
+        }
+
+        sc.close();
+        s2.close();
+    }
+}
+
+
+
+//Ip: ipconfig , 
