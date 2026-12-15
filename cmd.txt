@@ -181,3 +181,7 @@ Identifying IP Address
 - PC2-তে Win + R চাপো।
 - লিখো: \\192.168.0.1\MySharedFolder
 - Enter → Shared Folder Access করো।
+
+
+
+color: OW - > O -> GW -> B -> BW -> G -> BrW -> Br
