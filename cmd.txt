@@ -170,6 +170,14 @@ Identifying IP Address
 - Enable Share this folder।
 - Permissions → Everyone → Allow Read।
 - দুই PC-তে Network Discovery এবং File Sharing ON করো।
+1. Win + R → control → Enter।
+2. Network and Internet → Network and Sharing Center।
+3. Change advanced sharing settings।
+4. Private Network:
+   - Turn on network discovery।
+   - Turn on file and printer sharing।
+5. All Networks:
+   - Turn on password-protected sharing।
 - PC2-তে Win + R চাপো।
 - লিখো: \\192.168.0.1\MySharedFolder
 - Enter → Shared Folder Access করো।
